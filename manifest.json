@@ -1,0 +1,96 @@
+{
+  "manifest_version": 2,
+  "name": "Anti Brainrot",
+  "version": "2.0",
+  "description": "Aggressively blocks YouTube Shorts, Instagram Reels, and TikTok.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "anti-brainrot@custom-extensions.com",
+      "update_url": "https://example.com/updates.json",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "content_security_policy": "default-src 'none'; script-src 'self'; img-src 'self' data:; style-src 'self';",
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "*://*.youtube.com/*",
+    "*://youtube.com/*",
+    "*://youtu.be/*",
+    "*://*.youtube-nocookie.com/*",
+    "*://youtube-nocookie.com/*",
+    "*://*.instagram.com/*",
+    "*://instagram.com/*",
+    "*://*.tiktok.com/*",
+    "*://tiktok.com/*",
+    "*://*.facebook.com/*",
+    "*://facebook.com/*",
+    "*://*.twitter.com/*",
+    "*://twitter.com/*",
+    "*://*.x.com/*",
+    "*://x.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*", 
+        "*://youtube.com/*", 
+        "*://youtu.be/*",
+        "*://*.youtube-nocookie.com/*",
+        "*://youtube-nocookie.com/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.instagram.com/*", 
+        "*://instagram.com/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.tiktok.com/*", 
+        "*://tiktok.com/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.facebook.com/*", 
+        "*://facebook.com/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.twitter.com/*", 
+        "*://twitter.com/*", 
+        "*://*.x.com/*", 
+        "*://x.com/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    "lock-in.html",
+    "lock-in.css",
+    "lock-in.gif",
+    "images/*"
+  ]
+}
